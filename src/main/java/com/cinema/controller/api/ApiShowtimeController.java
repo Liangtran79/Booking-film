@@ -66,4 +66,23 @@ public class ApiShowtimeController {
 
         return ResponseEntity.ok(response);
     }
+
+    @GetMapping("/{id}")
+    public ResponseEntity<?> getShowtimeById(@PathVariable Integer id) {
+        Optional<Showtime> showtimeOpt = showtimeService.getShowtimeById(id);
+        if (showtimeOpt.isEmpty()) {
+            return ResponseEntity.notFound().build();
+        }
+        Showtime st = showtimeOpt.get();
+        List<String> bookedSeats = billService.getBookedSeats(st.getId());
+        Map<String, Object> response = new HashMap<>();
+        response.put("showtimeId", st.getId());
+        response.put("movie", st.getMovie());
+        response.put("room", st.getRoom());
+        response.put("showDate", st.getShowDate());
+        response.put("startTime", st.getStartTime());
+        response.put("price", st.getPrice());
+        response.put("bookedSeats", bookedSeats);
+        return ResponseEntity.ok(response);
+    }
 }
