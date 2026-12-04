@@ -19,4 +19,5 @@ public class BookingRequestDto {
     private String guestEmail;
     private String guestPhone;
     private String paymentMethod;
+    private Integer userId;
 }

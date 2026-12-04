@@ -25,7 +25,7 @@ public class SecurityConfig {
                 // Tài nguyên tĩnh
                 .requestMatchers("/css/**", "/js/**", "/img/**", "/uploads/**", "/client/**", "/admin-assets/**").permitAll()
                 // API và trang public
-                .requestMatchers("/", "/home", "/index", "/movies", "/movie/**", "/booking/**", "/api/**", "/login", "/register", "/logout").permitAll()
+                .requestMatchers("/", "/home", "/index", "/movies", "/movie/**", "/booking/**", "/api/**", "/swagger-ui/**", "/swagger-ui.html", "/v3/api-docs/**", "/login", "/register", "/logout").permitAll()
                 // Các trang quản trị admin
                 .requestMatchers("/admin/**").permitAll() // Có thể chuyển sang hasRole("ADMIN") khi tích hợp UserDetailsService
                 .anyRequest().permitAll()
